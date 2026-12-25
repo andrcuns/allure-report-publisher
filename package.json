@@ -17,7 +17,7 @@
     "ci-info": "^4.4.0",
     "glob": "^15.0.0",
     "mime-types": "^3.0.2",
-    "nano-spawn": "^2.1.0",
+    "nano-spawn": "^3.0.0",
     "octokit": "^5.0.5",
     "p-all": "^5.0.1",
     "supports-color": "^11.0.0",
