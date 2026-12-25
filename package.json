@@ -9,7 +9,7 @@
   "bugs": "https://github.com/andrcuns/allure-report-publisher/issues",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1032.0",
-    "@gitbeaker/rest": "^43.8.0",
+    "@gitbeaker/rest": "^44.1.10",
     "@google-cloud/storage": "^7.19.0",
     "@oclif/core": "^5.0.0",
     "allure": "^3.18.0",
