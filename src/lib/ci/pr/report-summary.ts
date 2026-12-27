@@ -1,6 +1,3 @@
-import type {Header} from 'tty-table'
-import table from 'tty-table'
-
 import type {SummaryJson} from '../../../types/index.js'
 
 type SummaryStats = {
@@ -10,6 +7,25 @@ type SummaryStats = {
   retried: number
   skipped: number
   total: number
+}
+
+const cellWidth = 10
+const contentWidth = cellWidth - 2
+
+function renderRow(values: string[]): string {
+  const lines: string[] = []
+  const longest = Math.max(...values.map((value) => value.length))
+
+  for (let offset = 0; offset < longest; offset += contentWidth) {
+    const cells = values.map((value) => {
+      const chunk = value.slice(offset, offset + contentWidth)
+      const left = Math.floor((cellWidth - chunk.length) / 2)
+      return (' '.repeat(left) + chunk).padEnd(cellWidth)
+    })
+    lines.push(`  |${cells.join('|')}|`)
+  }
+
+  return lines.join('\n')
 }
 
 export class ReportSummary {
@@ -28,14 +44,19 @@ export class ReportSummary {
     if (this._table) return this._table
 
     const stats = this.testStats()
-    const header: Header[] = Object.keys(stats).map((key) => ({value: key, width: 10, headerColor: ''}))
+    const headings = Object.keys(stats)
+    const divider = '-'.repeat(cellWidth)
+    const border = `  +${headings.map(() => divider).join('+')}+`
 
-    const ttyTable = table(header, [Object.values(stats)], {
-      borderStyle: 'dashed',
-      compact: true,
-    })
-
-    this._table = `\`\`\`markdown${ttyTable.render()}\n\`\`\``
+    this._table = [
+      '```markdown',
+      border,
+      renderRow(headings),
+      border,
+      renderRow(Object.values(stats).map(String)),
+      border,
+      '```',
+    ].join('\n')
     return this._table
   }
 
