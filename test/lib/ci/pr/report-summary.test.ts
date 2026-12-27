@@ -29,6 +29,30 @@ describe('ReportSummary', () => {
       expect(table).to.equal(expected)
     })
 
+    it('wraps long counts without shifting adjacent cells', () => {
+      const summary = new ReportSummary(
+        {stats: {passed: 12345678, failed: 9, total: 123456789}, status: 'failed'},
+        false,
+      )
+
+      const rows = summary
+        .table()
+        .split('\n')
+        .filter((line) => line.trimStart().startsWith('|'))
+        .map((line) =>
+          line
+            .split('|')
+            .slice(1, -1)
+            .map((cell) => cell.trim()),
+        )
+
+      expect(rows).toEqual([
+        ['passed', 'failed', 'flaky', 'retried', 'skipped', 'total'],
+        ['12345678', '9', '0', '0', '0', '12345678'],
+        ['', '', '', '', '', '9'],
+      ])
+    })
+
     it('includes flaky and retried test counts', () => {
       const summary = new ReportSummary(summaryData('summary-flaky.json'), false)
       const table = summary.table()
