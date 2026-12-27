@@ -1,7 +1,10 @@
 import type {Header} from 'tty-table'
-import table from 'tty-table'
+import factory from 'tty-table'
 
 import type {SummaryJson} from '../../../types/index.js'
+
+// The ESM default is callable, but Node16 resolution sees the CommonJS namespace.
+const table = typeof factory === 'function' ? factory : factory.default
 
 type SummaryStats = {
   passed: number
