@@ -8,6 +8,7 @@
     "outDir": "dist",
     "rootDir": "src",
     "target": "es2022",
+    "types": ["node"],
     "moduleResolution": "node16"
   },
   "include": [
