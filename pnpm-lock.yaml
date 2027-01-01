@@ -23,7 +23,7 @@ importers:
         version: 3.1184.0
       '@gitbeaker/rest':
         specifier: ^44.1.10
-        version: 44.1.10
+        version: 44.2.4
       '@google-cloud/storage':
         specifier: ^8.2.0
         version: 8.2.0(supports-color@11.0.0)
@@ -449,16 +449,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@gitbeaker/core@44.1.10':
-    resolution: {integrity: sha512-nlACyoslKDP8V0NLzEqbS/bgfuRuMcMcJTfoKCJjksSGq/bLygNklXC+LQZKYHyBruxny5qsAmW0KrlrVpZwjA==}
+  '@gitbeaker/core@44.2.4':
+    resolution: {integrity: sha512-iuH5fTkbUEIj548n76K57rvyoesnJrx/UXxpx52eAXdFdGhlrTrvArVRvWQ+StWNmJXN/t8Yo1NbCUR9cn0V4g==}
     engines: {node: '>=v24.16.0'}
 
-  '@gitbeaker/requester-utils@44.1.10':
-    resolution: {integrity: sha512-0/UfcKXov2MkmzScDG25RBFmoERu2O0XK2qZvzUalOa7uDhf+lK8lILbSgi81crSFGfPWxxZUYzEftp6yooYiA==}
+  '@gitbeaker/requester-utils@44.2.4':
+    resolution: {integrity: sha512-rW4vyOTiGF7k5i069MdFGa3dgUtT30U+vJBFx+5jpJ3NNB/DCA/4Qb5jHOPaO6qB+kfdmz20GjHUvfAG4TOstA==}
     engines: {node: '>=v24.16.0'}
 
-  '@gitbeaker/rest@44.1.10':
-    resolution: {integrity: sha512-5zN0mHtYccVjL1MgcYmoP+SfbJxO9SJVWB8xSxn12h9FnXL5caU9VdFQ5bBWLCgt1CfyDdm9pJ/yXo8Ry0jOqQ==}
+  '@gitbeaker/rest@44.2.4':
+    resolution: {integrity: sha512-Of+jC2fIedDqW+Go1Tgwqyo2onYedcmD3qHBdJYKSnloPOUrKuSdYX5sVt+jGlo0h1Ee18knr6e0udPmzR8oFg==}
     engines: {node: '>=v24.16.0'}
 
   '@google-cloud/paginator@7.1.0':
@@ -3882,23 +3882,23 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@gitbeaker/core@44.1.10':
+  '@gitbeaker/core@44.2.4':
     dependencies:
-      '@gitbeaker/requester-utils': 44.1.10
+      '@gitbeaker/requester-utils': 44.2.4
       picoquery: 2.5.0
       xcase: 2.0.1
 
-  '@gitbeaker/requester-utils@44.1.10':
+  '@gitbeaker/requester-utils@44.2.4':
     dependencies:
       picomatch: 4.0.7
       picoquery: 2.5.0
       rate-limiter-flexible: 11.9.0
       xcase: 2.0.1
 
-  '@gitbeaker/rest@44.1.10':
+  '@gitbeaker/rest@44.2.4':
     dependencies:
-      '@gitbeaker/core': 44.1.10
-      '@gitbeaker/requester-utils': 44.1.10
+      '@gitbeaker/core': 44.2.4
+      '@gitbeaker/requester-utils': 44.2.4
 
   '@google-cloud/paginator@7.1.0':
     dependencies:
